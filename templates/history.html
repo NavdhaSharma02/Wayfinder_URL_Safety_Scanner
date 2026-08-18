@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayfinder &mdash; Scan History</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">&#9679;</span>
+    <span class="brand-name">Wayfinder</span>
+  </div>
+  <nav class="topnav">
+    <a href="/">Scan</a>
+    <a href="/history" class="active">History</a>
+  </nav>
+</header>
+
+<main class="history-shell">
+  <section class="scan-intro">
+    <p class="eyebrow">Audit log</p>
+    <h1>Every scan, on record.</h1>
+    <p class="lede">A running log of every URL Wayfinder has inspected, with the
+      verdict and risk score at the time of the scan.</p>
+  </section>
+
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>Verdict</th>
+        <th>URL</th>
+        <th>Score</th>
+        <th>Scanned at (UTC)</th>
+      </tr>
+    </thead>
+    <tbody id="history-body">
+      <tr><td colspan="4" class="empty-row">Loading&hellip;</td></tr>
+    </tbody>
+  </table>
+</main>
+
+<script src="{{ url_for('static', filename='history.js') }}"></script>
+</body>
+</html>
